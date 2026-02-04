@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Form</title>
+
+</head>
+<body>
+    <h2>Order Form</h2>
+
+    <form id="orderForm">
+
+    <p>
+    <label>Product Name:</label>
+    <input type="text" id="product">
+    </p>
+
+    <p>
+    <label>Quantity:</label>
+    <input type="number" id="quantity">
+    </p>
+
+    <p>
+    <label>Delivery Time:</label>
+    <input type="time" id="delivery">
+    </p>
+
+    <button type="submit">Order</button>
+    </form>
+
+    <p id="status"></p>
+
+    <script>
+    document.getElementById('orderForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const product = document.getElementById('product').value.trim();
+    const quantity = document.getElementById('quantity').value;
+    const delivery = document.getElementById('delivery').value;
+    const status = document.getElementById('status');
+
+    status.style.color = "red";
+
+    if (product === "") {
+        status.innerText = "Product name must be filled";
+        return;
+    }
+
+    if (quantity === "" || parseInt(quantity) <= 0) {
+        status.innerText = "Quantity must be greater than 0";
+        return;
+    }
+
+    if (delivery === "") {
+        status.innerText = "Delivery time must be selected";
+        return;
+    }
+
+    status.style.color = "green";
+    status.innerText = `Order placed successfully for ${quantity} ${product}!`;
+});
+    </script>
+</body>
+</html>

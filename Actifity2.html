@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course Registration</title>
+
+</head>
+<body>
+    <h2>Course Registration</h2>
+
+    <form id="courseForm">
+        <p>
+        <label>Student Name:</label>
+        <input type="text" id="studentName">
+        </p>
+
+        <p>
+        <label>Course:</label>
+        <input type="radio" name="course" value="Web"> Web Programming
+        <input type="radio" name="course" value="Design"> Graphic Design
+        </p>
+
+        <p>
+        <label>Schedule:</label>
+        <input type="checkbox" class="schedule" value="Mon"> Monday
+        <input type="checkbox" class="schedule" value="Tue"> Tuesday
+        <input type="checkbox" class="schedule" value="Wed"> Wednesday
+        <input type="checkbox" class="schedule" value="Thu"> Thursday
+        <input type="checkbox" class="schedule" value="Fri"> Friday
+        <input type="checkbox" class="schedule" value="Sat"> Saturday
+        </p>
+
+        <button type="submit">Register</button>
+        </form>
+
+        <p id="output"></p>
+        
+    <script>
+    document.getElementById('courseForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('studentName').value.trim();
+    const selectedCourse = document.querySelector('input[name="course"]:checked');
+    const selectedSchedules = document.querySelectorAll('.schedule:checked');
+    const output = document.getElementById('output');
+
+    output.style.color = "red";
+
+    if (name === "") {
+        output.innerText = "Student name cannot be empty";
+        return;
+    }
+
+    if (!selectedCourse) {
+        output.innerText = "One course must be selected";
+        return;
+    }
+
+    if (selectedSchedules.length === 0) {
+        output.innerText = "At least one schedule must be checked";
+        return;
+    }
+
+    output.style.color = "green";
+    output.innerText = "Registration successful for " + name + "!";
+});
+    </script>
+</body>
+</html>

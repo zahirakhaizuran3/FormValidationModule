@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Summary Challenge</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        .container { max-width: 500px; margin: auto; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        .summary-box { margin-top: 20px; padding: 15px; border-radius: 5px; background-color: #f9f9f9; border-left: 5px solid; }
+        .error { color: red; border-color: red; }
+        .success { color: #2c3e50; border-color: #27ae60; }
+        label { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Course Registration</h2>
+    <form id="courseForm">
+        <p>
+            <label>Student Name:</label><br>
+            <input type="text" id="studentName" placeholder="Enter full name">
+        </p>
+        
+        <p>
+            <label>Course:</label><br>
+            <input type="radio" name="course" value="Web Programming"> Web Programming
+            <input type="radio" name="course" value="Graphic Design"> Graphic Design
+        </p>
+
+        <p>
+            <label>Schedule (Select at least one):</label><br>
+            <input type="checkbox" class="schedule" value="Monday"> Monday
+            <input type="checkbox" class="schedule" value="Tuesday"> Tuesday
+            <input type="checkbox" class="schedule" value="Wednesday"> Wednesday
+            <input type="checkbox" class="schedule" value="Thursday"> Thursday
+            <input type="checkbox" class="schedule" value="Friday"> Friday
+        </p>
+
+        <button type="submit" id="btnSubmit">Register</button>
+        <button type="reset" id="btnReset">Clear Form</button>
+    </form>
+
+    <div id="output"></div>
+</div>
+
+<script>
+    const courseForm = document.getElementById('courseForm');
+    const output = document.getElementById('output');
+
+    courseForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // Mencegah refresh halaman
+
+        const name = document.getElementById('studentName').value.trim();
+        const course = document.querySelector('input[name="course"]:checked');
+        const schedules = document.querySelectorAll('.schedule:checked');
+
+        if (name === "" || !course || schedules.length === 0) {
+            output.innerHTML = `<p class="error"><strong>Error:</strong> Semua data wajib diisi/dipilih!</p>`;
+            return;
+        }
+
+        let selectedDays = [];
+        schedules.forEach(chk => selectedDays.push(chk.value));
+
+        output.innerHTML = `
+            <div class="summary-box success">
+                <h3 style="color: #27ae60;">Registration Successful!</h3>
+                <p><strong>Student Name:</strong> ${name}</p>
+                <p><strong>Course:</strong> ${course.value}</p>
+                <p><strong>Selected Days:</strong> ${selectedDays.join(", ")}</p>
+                <small>Timestamp: ${new Date().toLocaleString()}</small>
+            </div>
+        `;
+    });
+
+    courseForm.addEventListener('reset', () => {
+        output.innerHTML = "";
+    });
+</script>
+
+</body>
+</html>
